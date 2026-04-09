@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.People
@@ -48,11 +49,18 @@ import me.eternal.purrfectsnap.ui.manager.theme.PurrfectPalette
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SocialRootSection.AphelionSocialScreen(nav: NavBackStackEntry) {
-    val titles = remember {
-        listOf(translation["friends_tab"], translation["groups_tab"])
+    val tabs = remember {
+        listOf(
+            SocialRootSection.SocialTabSpec(translation["friends_tab"], Icons.Filled.People),
+            SocialRootSection.SocialTabSpec(translation["groups_tab"], Icons.Filled.Groups),
+            SocialRootSection.SocialTabSpec(
+                translation.getOrNull("auto_send_snaps_tab") ?: "Auto-Send Snaps",
+                Icons.AutoMirrored.Filled.Send
+            )
+        )
     }
     val coroutineScope = rememberCoroutineScope()
-    val pagerState = rememberPagerState { titles.size }
+    val pagerState = rememberPagerState { tabs.size }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var searchActive by rememberSaveable { mutableStateOf(false) }
 
@@ -93,7 +101,7 @@ fun SocialRootSection.AphelionSocialScreen(nav: NavBackStackEntry) {
             .background(PurrfectPalette.backgroundGradient)
     ) {
         SocialHeader(
-            titles = titles,
+            tabs = tabs,
             pagerState = pagerState,
             onTabSelected = { index ->
                 coroutineScope.launch { pagerState.animateScrollToPage(index) }
@@ -179,6 +187,7 @@ fun SocialRootSection.AphelionSocialScreen(nav: NavBackStackEntry) {
             when (page) {
                 0 -> ScopeList(SocialScope.FRIEND, filteredFriends, filteredGroups)
                 1 -> ScopeList(SocialScope.GROUP, filteredFriends, filteredGroups)
+                2 -> AutoSendSnapsList(filteredFriends, filteredGroups)
             }
         }
     }

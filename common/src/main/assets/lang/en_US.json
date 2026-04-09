@@ -385,6 +385,7 @@
             "social": {
                 "friends_tab": "Friends",
                 "groups_tab": "Groups",
+                "auto_send_snaps_tab": "Auto-Send Snaps",
                 "search_button_description": "Search",
                 "close_search_button_description": "Close search",
                 "clear_search_button_description": "Clear search",
@@ -394,6 +395,21 @@
                 "streaks_expiration_short": "{hours}h",
                 "social_tagline": "Manage friends, groups, and streaks",
                 "social_empty_hint": "Tap the + button to sync friends or groups.",
+                "auto_send_snaps": {
+                    "title": "Snapscore Booster",
+                    "subtitle": "Send one snap manually, then fan it out to the recipients you enable below.",
+                    "selected_label": "Selected",
+                    "rate_label": "Rate",
+                    "rate_hint": "Snaps per minute",
+                    "rate_supporting_text": "Higher values shorten the delay between sends.",
+                    "selection_hint": "Recipients are controlled by the toggles below. Existing friends and groups stay managed in the other tabs.",
+                    "friend_label": "Friend",
+                    "group_label": "Group",
+                    "empty_title": "No tracked recipients yet",
+                    "empty_subtitle": "Use the + button to sync friends or groups, then toggle who should receive boosted snaps.",
+                    "no_results_title": "No matching recipients",
+                    "no_results_subtitle": "Adjust your search or add more friends and groups."
+                },
                 "messaging_preview": {
                     "bridge_connection_failed": "Failed to connect to bridge. Make sure Snapchat is running in the background",
                     "bridge_connection_error": "Failed to connect to bridge. Make sure Snapchat is running in the background",
@@ -848,6 +864,10 @@
                     "blacklist": "Exclude from Auto Open Snaps",
                     "whitelist": "Auto Open Snaps"
                 }
+            },
+            "auto_send_snaps": {
+                "name": "Auto-Send Snaps",
+                "description": "Marks this friend or group as a Snapscore Booster recipient"
             },
             "hide_friend_feed": {
                 "name": "Hide from Friend Feed"
@@ -1707,6 +1727,16 @@
                                 "description": "Define the start and end times for scheduled throttled processing."
                             },
                             "safe_processing": { "name": "Auto Open with stealth pace", "description": "Adds variable delays and natural breaks to remain undetected. Turn off for maximum speed." }
+                        }
+                    },
+                    "snapscore_booster": {
+                        "name": "Snapscore Booster",
+                        "description": "Configure automatic snap fan-out after you send a snap manually",
+                        "properties": {
+                            "snaps_per_minute": {
+                                "name": "Snaps Per Minute",
+                                "description": "Controls how quickly boosted snaps are sent to the selected recipients"
+                            }
                         }
                     },
                     "pre_fetch_snaps": { "name": "Snap Pre-Fetch", "description": "Fetches snap media into Snapchat's internal cache once the snap arrives. Note: Turning it on increases background data usage." },

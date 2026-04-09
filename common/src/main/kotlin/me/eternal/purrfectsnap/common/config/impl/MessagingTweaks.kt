@@ -189,6 +189,12 @@ class MessagingTweaks : ConfigContainer() {
         }
     }
 
+    class SnapscoreBoosterConfig : ConfigContainer(hasGlobalState = true) {
+        val snapsPerMinute = integer("snaps_per_minute", defaultValue = 12) {
+            inputCheck = { it.toIntOrNull()?.coerceIn(1, 120) != null }
+        }
+    }
+
     class AutoDeleteSentMessagesConfig : ConfigContainer(hasGlobalState = true) {
         val allowRunningInBackground = boolean("allow_running_in_background", false)
         val deleteAfterValue = integer("delete_after_value", defaultValue = 10) {
@@ -329,6 +335,7 @@ class MessagingTweaks : ConfigContainer() {
     val autoDeleteSentMessages = container("auto_delete_sent_messages", AutoDeleteSentMessagesConfig()) { requireRestart() }
     
     val autoOpenSnaps = container("auto_open_snaps", AutoOpenSnapsConfig()) { requireRestart(); addNotices(FeatureNotice.BAN_RISK, FeatureNotice.UNSTABLE) }
+    val snapscoreBooster = container("snapscore_booster", SnapscoreBoosterConfig()) { addNotices(FeatureNotice.BAN_RISK, FeatureNotice.UNSTABLE) }
     val preFetchSnaps = boolean("pre_fetch_snaps", false)
     val instantTranslation = container("instant_translation", InstantTranslationConfig()) { requireRestart() }
 }

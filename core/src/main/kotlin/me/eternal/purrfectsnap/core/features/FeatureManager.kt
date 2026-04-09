@@ -148,6 +148,7 @@ class FeatureManager(
             MediaFilePicker(),
             HideActiveMusic(),
             AutoOpenSnaps(),
+            SnapscoreBooster(),
             CustomStreaksExpirationFormat(),
             ValdiHooks(),
             FirstCreatedUsername(),
